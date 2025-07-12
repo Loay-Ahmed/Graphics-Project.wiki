@@ -195,5 +195,51 @@ The `main.cpp` file is the core of the application. Here is its high-level struc
 
 ---
 
+## Issues & Recommendations
+
+### Performance Bottlenecks
+**Issue:**  
+Rendering performance is currently limited because there is **no caching mechanism**. Each time the screen is rendered, **all shapes (layers) are recalculated and redrawn**. This leads to significant delays, especially when multiple complex shapes requiring intensive computations are present.
+
+**Recommendation:**  
+Implement a **caching system** to store rendered output of layers or portions of the canvas that do not change frequently. This will reduce redundant recalculations and improve rendering speed.
+
+---
+
+### CPU-Only Processing
+**Issue:**  
+The application currently relies solely on the **CPU for processing**, without multithreading or GPU acceleration. As a result:
+
+- Rendering is sequential and cannot take advantage of multi-core CPUs.
+- Complex shape computations (e.g. curves, fills) cause noticeable lag on heavy scenes.
+
+**Recommendations:**
+
+- Introduce **CPU threading management** to distribute computational workloads across multiple cores, especially during shape calculations and rendering.
+- Explore using **GPU acceleration** (e.g. Direct2D or Direct3D) to offload intensive drawing tasks to the GPU for parallel processing and improved performance.
+
+---
+
+### Layer Order Limitations
+**Issue:**  
+Filling and clipping operations currently **operate only on the last drawn shape**, and the **draw order of layers is fixed** (in insertion order). This restricts user flexibility in managing their drawings and can cause confusion when working with overlapping shapes.
+
+**Recommendations:**
+
+- Implement a **feature to reorder layers**, allowing users to change the draw order of shapes as needed (move layer up/down or bring to front/send to back).
+- Extend filling and clipping functionalities to allow the user to **select any shape or layer**, rather than only the most recent.
+
+---
+
+### Summary of Key Recommendations
+- ✅ Implement caching for shape renders  
+- ✅ Add CPU multithreading for heavy computations  
+- ✅ Integrate GPU rendering for performance-critical parts  
+- ✅ Allow reordering of layers for flexible editing  
+- ✅ Extend filling/clipping to support any selected shape
+
+---
+
+
 ## License
 This project is for educational use. See LICENSE for details.
