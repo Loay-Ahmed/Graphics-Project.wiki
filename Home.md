@@ -5,7 +5,7 @@ This project is a Windows GDI-based interactive graphics application for drawing
 
 ---
 
-## Code Commenting & Documentation (2024 Update)
+## Code Commenting & Documentation
 
 - All major source files, especially `main.cpp` and `storage.cpp`, have been updated with improved comments for clarity and maintainability.
 - **Section headers** now clearly mark major parts of the code (e.g., Drawing Modes, Global State, Utility Functions, Main Entry Point).
